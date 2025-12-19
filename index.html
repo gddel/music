@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐播放器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="music-player">
+        <!-- 歌曲信息区域 -->
+        <div class="song-info">
+            <div class="album-cover">
+                <img id="album-art" src="https://via.placeholder.com/200" alt="专辑封面">
+            </div>
+            <div class="song-details">
+                <h2 id="song-title">未知歌曲</h2>
+                <p id="song-artist">未知艺术家</p>
+            </div>
+        </div>
+
+        <!-- 进度条区域 -->
+        <div class="progress-container">
+            <span id="current-time">0:00</span>
+            <input type="range" id="progress-bar" class="progress-bar" min="0" max="100" value="0">
+            <span id="total-time">0:00</span>
+        </div>
+
+        <!-- 播放控制区域 -->
+        <div class="controls">
+            <button class="control-btn" id="prev-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                    <polygon points="5 20 15 12 5 4 5 20"></polygon>
+                </svg>
+            </button>
+            <button class="control-btn play-btn" id="play-btn">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+            </button>
+            <button class="control-btn" id="next-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                    <polygon points="19 4 9 12 19 20 19 4"></polygon>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 音量控制区域 -->
+        <div class="volume-container">
+            <button class="control-btn" id="volume-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+            </button>
+            <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="70">
+        </div>
+
+        <!-- 播放列表 -->
+        <div class="playlist">
+            <h3>播放列表 钟嘉阳 25216950524</h3>
+            <ul id="playlist">
+                <!-- 播放列表项将通过JavaScript动态添加 -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="audio-player"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
